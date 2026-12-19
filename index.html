@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefLoop — Brief in. Shortlist out.</title>
+<meta name="description" content="Turn one brand brief into a ranked, explainable creator shortlist that fits your budget. Demo build with fictional creators, labelled.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="BriefLoop home">
+    <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+    <span class="brand-name">BriefLoop</span>
+    <span class="brand-tag">brief in · shortlist out</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#workspace">Workspace</a>
+    <a href="#results">Shortlist</a>
+    <a href="#proof">How it works</a>
+  </nav>
+  <div class="top-actions">
+    <button class="btn btn-ghost" id="cmdkBtn" type="button"><span aria-hidden="true">⌘</span> Commands <kbd>Ctrl K</kbd></button>
+    <a class="btn btn-primary" href="#workspace"><span aria-hidden="true">→</span> Build my shortlist</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: product UI first -->
+  <section class="hero" aria-labelledby="heroH">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Sorting Table edition · demo data labelled</p>
+      <h1 id="heroH"><span class="kline"><span>One brief in.</span></span><span class="kline"><span class="grad">Sorted. Priced. Defended.</span></span></h1>
+      <p class="lede">BriefLoop ranks creators with a visible reason for every rank, then fits the set inside your budget — instantly, in ₹, no sales call. Among the 20 competitor platforms we studied, nobody hero-shows explainable ranking plus a budget-fitted set.</p>
+      <form class="promptbar" id="promptForm">
+        <label class="sr" for="promptInput">Describe your campaign in one line</label>
+        <span class="prompt-icon" aria-hidden="true">›</span>
+        <input id="promptInput" type="text" autocomplete="off"
+          placeholder="Skincare launch for women 25–34, ₹3 lakh, Instagram + YouTube">
+        <button class="btn btn-primary" type="submit"><span aria-hidden="true">→</span> Shortlist</button>
+      </form>
+      <div class="preset-row" role="group" aria-label="Sample briefs">
+        <span class="preset-label">Try a sample:</span>
+        <button class="chip chip-btn" type="button" data-preset="skincare">Skincare · ₹3L</button>
+        <button class="chip chip-btn" type="button" data-preset="fitness">Fitness · ₹2.5L</button>
+        <button class="chip chip-btn" type="button" data-preset="food">Food · ₹1.8L</button>
+      </div>
+      <ul class="hero-points">
+        <li><strong>5 signals</strong> behind every score</li>
+        <li><strong>Budget-fitted</strong> set, total cost upfront</li>
+        <li><strong>CSV / JSON</strong> export in one tap</li>
+      </ul>
+    </div>
+    <div class="hero-product" aria-label="Live preview of the shortlist engine">
+      <span class="float-chip fc1" aria-hidden="true">#01 FIT</span><span class="float-chip fc2" aria-hidden="true">₹ LEFT</span><span class="float-chip fc3" aria-hidden="true">WHY?</span>
+      <div class="mini-head">
+        <span class="mini-title">LIVE LEDGER — TOP 3</span>
+        <span class="demo-badge">Demo creators</span>
+      </div>
+      <p class="mini-verdict" id="miniVerdict">Ranking demo creators…</p>
+      <ol class="mini-list" id="miniList"></ol>
+      <p class="mini-foot" id="miniFoot"></p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+    <span>Explainable ranks <i class="mq-sep" aria-hidden="true">✦</i> Budget-fitted sets <i class="mq-sep" aria-hidden="true">✦</i> Why-not-higher, answered <i class="mq-sep" aria-hidden="true">✦</i> Swap in one tap <i class="mq-sep" aria-hidden="true">✦</i> Outreach drafts ready <i class="mq-sep" aria-hidden="true">✦</i> CSV / JSON export <i class="mq-sep" aria-hidden="true">✦</i> Demo data, labelled ✦&nbsp;</span><span>Explainable ranks <i class="mq-sep" aria-hidden="true">✦</i> Budget-fitted sets <i class="mq-sep" aria-hidden="true">✦</i> Why-not-higher, answered <i class="mq-sep" aria-hidden="true">✦</i> Swap in one tap <i class="mq-sep" aria-hidden="true">✦</i> Outreach drafts ready <i class="mq-sep" aria-hidden="true">✦</i> CSV / JSON export <i class="mq-sep" aria-hidden="true">✦</i> Demo data, labelled ✦&nbsp;</span>
+  </div></div>
+
+  <!-- WORKSPACE -->
+  <section class="panel workspace" id="workspace" aria-labelledby="wsH">
+    <div class="panel-head">
+      <h2 id="wsH">01 · Your brief</h2>
+      <p>Edit anything — the shortlist re-ranks with reasons. Artefact chips stay in sync with the form.</p>
+    </div>
+    <div class="chips" id="chips" aria-label="Brief artefacts"></div>
+    <p class="stale" id="staleBanner" hidden>Brief changed — results below are stale. <button class="linklike" id="staleRegen" type="button">Re-run shortlist</button></p>
+    <form class="brief-form" id="briefForm">
+      <label>Brand / product
+        <input id="fBrand" type="text" value="GlowKart Vitamin C Serum" autocomplete="off">
+      </label>
+      <label>Niche
+        <select id="fNiche">
+          <option value="skincare" selected>Skincare &amp; beauty</option>
+          <option value="fitness">Fitness &amp; wellness</option>
+          <option value="food">Food &amp; recipes</option>
+          <option value="tech">Tech &amp; gadgets</option>
+          <option value="fashion">Fashion</option>
+          <option value="travel">Travel</option>
+        </select>
+      </label>
+      <label>Audience
+        <input id="fAudience" type="text" value="Women 25–34, metro India" autocomplete="off">
+      </label>
+      <label>Budget (₹)
+        <input id="fBudget" type="number" min="0" step="1000" value="300000" inputmode="numeric">
+      </label>
+      <fieldset class="platforms">
+        <legend>Platforms</legend>
+        <label class="check"><input type="checkbox" name="platform" value="Instagram" checked> Instagram</label>
+        <label class="check"><input type="checkbox" name="platform" value="YouTube" checked> YouTube</label>
+        <label class="check"><input type="checkbox" name="platform" value="LinkedIn"> LinkedIn</label>
+        <label class="check"><input type="checkbox" name="platform" value="X"> X</label>
+      </fieldset>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-big" type="submit"><span aria-hidden="true">→</span> Generate shortlist</button>
+        <button class="btn btn-soft" type="button" id="saveBtn">Save brief</button>
+        <button class="btn btn-soft" type="button" id="loadBtn">Load saved</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="panel results" id="results" aria-labelledby="resH">
+    <div class="panel-head">
+      <h2 id="resH">02 · The sorting table <span class="demo-badge">18 fictional demo creators</span></h2>
+      <p>Ranked rows on one ruled table — rank, score bar, fee and reasoning in a single line of sight. Fees are demo figures; the maths is real.</p>
+    </div>
+
+    <div class="verdict" id="verdictPanel">
+      <p class="verdict-line" id="verdictLine" aria-live="polite">Generate a shortlist to see the verdict.</p>
+      <div class="budget-bar" id="budgetBar" role="img" aria-label="Budget allocation"></div>
+      <ul class="budget-legend" id="budgetLegend"></ul>
+      <dl class="ledger" id="ledger" aria-label="Budget ledger"></dl>
+      <p class="total-cost" id="totalCost"></p>
+      <div class="verdict-actions">
+        <button class="btn btn-soft" type="button" id="exportCsv">Export CSV</button>
+        <button class="btn btn-soft" type="button" id="exportJson">Export JSON</button>
+        <button class="btn btn-soft" type="button" id="compareBtn" disabled>Compare pinned (<span id="pinCount">0</span>/3)</button>
+      </div>
+    </div>
+
+    <div class="undo-bar" id="undoBar" hidden>
+      <span id="undoText">Swap applied.</span>
+      <button class="btn btn-primary" type="button" id="undoBtn">Undo swap</button>
+      <button class="btn btn-ghost" type="button" id="undoDismiss">Keep</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="filters" id="filters" role="group" aria-label="Filter creators"></div>
+      <label class="sort-label">Sort
+        <select id="sortSel">
+          <option value="rank" selected>Rank</option>
+          <option value="fee">Fee: low → high</option>
+          <option value="engagement">Engagement</option>
+          <option value="reach">Reach</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-head" aria-hidden="true"><span>Rank</span><span>Creator · reasoning · fee — fictional demo creators</span><span>Score</span></div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="emptyState" hidden>No creators match this filter. <button class="linklike" type="button" id="clearFilter">Show all</button></p>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="panel compare" id="comparePanel" hidden aria-labelledby="cmpH">
+    <div class="panel-head">
+      <h2 id="cmpH">03 · Compare pinned creators</h2>
+      <p>Side-by-side on the same five signals. Demo data.</p>
+    </div>
+    <div class="compare-scroll"><table class="compare-table" id="compareTable"></table></div>
+    <button class="btn btn-soft" type="button" id="compareClose">Close compare</button>
+  </section>
+
+  <!-- PROOF BENTO -->
+  <section class="proof" id="proof" aria-labelledby="proofH">
+    <h2 id="proofH"><span class="sec-num">04 ·</span> How the ranking works</h2>
+    <div class="bento">
+      <article class="tile tile-wide">
+        <h3>Five signals, weights in the open</h3>
+        <ul class="weights">
+          <li><span>Niche fit</span><span class="wbar"><span class="wfill w30"></span></span><strong>30</strong></li>
+          <li><span>Audience match</span><span class="wbar"><span class="wfill w20"></span></span><strong>20</strong></li>
+          <li><span>Engagement quality</span><span class="wbar"><span class="wfill w20"></span></span><strong>20</strong></li>
+          <li><span>Budget efficiency</span><span class="wbar"><span class="wfill w15"></span></span><strong>15</strong></li>
+          <li><span>Platform fit</span><span class="wbar"><span class="wfill w15"></span></span><strong>15</strong></li>
+        </ul>
+        <p>Scores are computed in your browser from the brief you type. Change the budget and watch ranks move — with reasons.</p>
+      </article>
+      <article class="tile"><p class="tile-num" id="tileMs">—</p><h3>Measured match time</h3><p>Real timing from this device, not a marketing number.</p></article>
+      <article class="tile"><p class="tile-num">18</p><h3>Fictional demo creators</h3><p>Labelled everywhere, including exports. No real people, no scraped data.</p></article>
+      <article class="tile"><p class="tile-num">₹0</p><h3>Hidden platform fee in demo</h3><p>Total-cost line states its assumption. Competitors meter credits and % fees; clarity is the point.</p></article>
+      <article class="tile tile-wide">
+        <h3>The loop</h3>
+        <ol class="loop">
+          <li><strong>Brief</strong> — one line or the form</li>
+          <li><strong>Shortlist</strong> — ranked, explained, budget-fitted</li>
+          <li><strong>Decide</strong> — drawer, swap, compare</li>
+          <li><strong>Outreach</strong> — editable drafts, copy, export</li>
+          <li><strong>Re-brief</strong> — tweak and re-run instantly</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p><strong>BriefLoop</strong> — an infloop module. BuildBold.Labs is the vision brand; legal name Anurag Tyagi.</p>
+    <p><label class="check"><input type="checkbox" id="motionToggle" checked> Motion on</label> · <label class="check"><input type="checkbox" id="shortcutsToggle" checked> Keyboard shortcuts (j/k, p)</label></p>
+    <p>Sorting Table preview variant · demo creators are fictional · no users or revenue claimed · live v5 untouched pending feel-check.</p>
+  </footer>
+</main>
+
+<!-- Creator drawer -->
+<dialog class="drawer" id="drawer" aria-labelledby="drawerName">
+  <div class="drawer-inner" id="drawerInner"></div>
+</dialog>
+
+<!-- Command palette -->
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="palette-inner">
+    <label class="sr" for="paletteInput">Type a command</label>
+    <input id="paletteInput" type="text" placeholder="Generate, export CSV, preset fitness…" autocomplete="off">
+    <ul class="palette-list" id="paletteList"></ul>
+    <p class="palette-hint">Esc to close · Enter to run</p>
+  </div>
+</dialog>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorVerb"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="#workspace">Brief</a>
+  <a href="#results">Shortlist</a>
+  <button type="button" id="mobileExport">CSV</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
